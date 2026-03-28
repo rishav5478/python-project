@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Boxicons for modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Stellar Notes</h1>
+            <p>Capture your celestial thoughts.</p>
+        </header>
+
+        <section class="add-note-section">
+            <form action="/" method="POST" class="glass-form">
+                <input type="text" name="note" placeholder="What's on your mind?" autocomplete="off" required>
+                <button type="submit" class="btn-gradient">
+                    <i class='bx bx-plus'></i> Add Note
+                </button>
+            </form>
+        </section>
+
+        <section class="notes-grid">
+            {% if notes %}
+                {% for note in notes %}
+                <div class="note-card glass-panel" style="--animation-order: {{ loop.index0 }};">
+                    <p class="note-content">{{ note }}</p>
+                    <a href="/delete/{{ loop.index0 }}" class="btn-delete" title="Delete Note">
+                        <i class='bx bx-trash'></i>
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class='bx bx-meteor'></i>
+                    <p>No notes yet. Start writing your universe!</p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+
+    <script>
+        // Simple animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.note-card');
+            cards.forEach(card => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
